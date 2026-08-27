@@ -87,11 +87,17 @@ python3 -m http.server 8000
 ## GitHub Pages への公開
 
 `.github/workflows/pages.yml` がこのブランチへの push で自動デプロイする。
-初回のみ、リポジトリの **Settings → Pages → Build and deployment → Source** を
-**GitHub Actions** に変更する必要がある。以降は push だけで更新される。
 
-パスはすべて相対参照なので、`https://<user>.github.io/<repo>/` のような
-サブパス配信でもそのまま動く。
+**初回だけ、リポジトリ側で1回の設定が必要**（ワークフローの権限では Pages を
+有効化できず、`Resource not accessible by integration` で失敗する）。
+
+1. リポジトリの **Settings → Pages** を開く
+2. **Build and deployment → Source** を **GitHub Actions** に変更する
+3. **Actions** タブから `Deploy to GitHub Pages` を選び、`Run workflow` で再実行
+   （以降は push するだけで更新される）
+
+公開先は `https://<user>.github.io/<repo>/`。
+パスはすべて相対参照なので、サブパス配信でもそのまま動く。
 
 ## データ
 

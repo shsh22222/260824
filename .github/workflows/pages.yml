@@ -26,13 +26,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # ビルド不要の静的サイトなので、リポジトリの中身をそのまま配信する
-      # enablement: true で、まだ Pages が有効でないリポジトリでも
-      # Source を GitHub Actions に設定した状態で有効化する
+      # Pages の有効化はワークフローの権限では行えないため、
+      # リポジトリの Settings → Pages → Source を "GitHub Actions" に
+      # 一度だけ設定しておく必要がある（README 参照）
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
+      # ビルド不要の静的サイトなので、リポジトリの中身をそのまま配信する
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
