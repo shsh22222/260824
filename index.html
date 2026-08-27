@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1116">
+<meta name="description" content="ネガティブ感情に飲まれた瞬間に認識を切り替え、日々の世界認識を拡張・最適化するための自己点検ツール。データは端末内のみ。">
+<meta name="robots" content="noindex">
+<title>人間の深掘り</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1116'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%235eb3a6' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%235eb3a6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/reframe">
+        <span class="brand-mark">◎</span>
+        <span class="brand-name">人間の深掘り</span>
+        <span class="brand-sub">認識の切り替えと拡張</span>
+      </a>
+      <span class="topbar-spacer"></span>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="テーマを切り替える">☀</button>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="メイン">
+    <div class="nav-inner" id="nav-inner"></div>
+  </nav>
+
+  <main class="main" id="view"></main>
+
+  <footer class="foot">
+    書いた内容はこのブラウザの中だけに保存され、外部には送信されません。<br>
+    数字キー <span class="kbd">1</span>–<span class="kbd">6</span> で画面を切り替えられます。
+  </footer>
+
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/detect.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/reframe.js"></script>
+<script src="js/lens.js"></script>
+<script src="js/deepdive.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
