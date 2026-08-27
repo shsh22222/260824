@@ -195,13 +195,19 @@
   }
 
   /* --------------------------- 入力パーツ ----------------------------- */
-  /** ラベル付き textarea */
+  /** ラベル付き textarea（single:true で1行入力、datalist で候補つき） */
   function field(opts) {
     var id = 'f-' + Math.random().toString(36).slice(2, 8);
     var input = opts.single
       ? el('input.input', { type: 'text', id: id, placeholder: opts.placeholder || '', value: opts.value || '' })
       : el('textarea.input.textarea', { id: id, rows: opts.rows || 3, placeholder: opts.placeholder || '' });
     if (!opts.single) input.value = opts.value || '';
+    var datalist = null;
+    if (opts.single && opts.datalist && opts.datalist.length) {
+      datalist = el('datalist', { id: id + '-dl' },
+        opts.datalist.map(function (v) { return el('option', { value: v }); }));
+      input.setAttribute('list', id + '-dl');
+    }
     if (opts.oninput) input.addEventListener('input', function () { opts.oninput(input.value); });
     var wrap = el('div.field', [
       el('label.field-label', { for: id }, [
@@ -209,7 +215,8 @@
         opts.optional ? el('span.field-optional', { text: '任意' }) : null
       ]),
       opts.hint ? el('p.field-hint', { text: opts.hint }) : null,
-      input
+      input,
+      datalist
     ]);
     wrap.input = input;
     return wrap;

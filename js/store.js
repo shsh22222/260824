@@ -4,6 +4,7 @@
 
   var KEY = 'hd.v1';
   var SCHEMA = 1;
+  var COLLECTIONS = ['reframes', 'lensRuns', 'deepDives', 'beliefs', 'expansions'];
 
   function blank() {
     return {
@@ -12,7 +13,8 @@
       reframes: [],
       lensRuns: [],
       deepDives: [],
-      beliefs: []
+      beliefs: [],
+      expansions: []
     };
   }
 
@@ -49,7 +51,7 @@
       var t = parseInt(obj.settings.timerSeconds, 10);
       if (!isNaN(t) && t >= 30 && t <= 1800) base.settings.timerSeconds = t;
     }
-    ['reframes', 'lensRuns', 'deepDives', 'beliefs'].forEach(function (k) {
+    COLLECTIONS.forEach(function (k) {
       if (Array.isArray(obj[k])) base[k] = obj[k].filter(function (r) {
         return r && typeof r === 'object' && typeof r.id === 'string';
       });
@@ -133,6 +135,7 @@
       d.reframes.forEach(function (r) { out.push({ kind: 'reframe', ts: r.ts, rec: r }); });
       d.lensRuns.forEach(function (r) { out.push({ kind: 'lens', ts: r.ts, rec: r }); });
       d.deepDives.forEach(function (r) { out.push({ kind: 'deep', ts: r.ts, rec: r }); });
+      d.expansions.forEach(function (r) { out.push({ kind: 'expand', ts: r.ts, rec: r }); });
       return out.sort(function (a, b) { return b.ts - a.ts; });
     },
 
@@ -150,7 +153,7 @@
       }
       var added = 0;
       Store.update(function (d) {
-        ['reframes', 'lensRuns', 'deepDives', 'beliefs'].forEach(function (k) {
+        COLLECTIONS.forEach(function (k) {
           var seen = {};
           d[k].forEach(function (r) { seen[r.id] = true; });
           incoming[k].forEach(function (r) {
@@ -180,7 +183,7 @@
   };
 
   function countRecords(d) {
-    return d.reframes.length + d.lensRuns.length + d.deepDives.length + d.beliefs.length;
+    return COLLECTIONS.reduce(function (n, k) { return n + d[k].length; }, 0);
   }
   Store.countRecords = function () { return countRecords(load()); };
 

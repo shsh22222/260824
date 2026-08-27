@@ -7,6 +7,7 @@
   var NAV = [
     { path: 'reframe',  glyph: '⚡', label: '即時リフレーム' },
     { path: 'lens',     glyph: '◐', label: 'レンズ' },
+    { path: 'expand',   glyph: '✦', label: '拡張' },
     { path: 'deep',     glyph: '↧', label: '深掘り' },
     { path: 'beliefs',  glyph: '❑', label: '信念' },
     { path: 'log',      glyph: '▤', label: 'ログ' },
@@ -45,7 +46,7 @@
       var tag = (e.target && e.target.tagName) || '';
       var typing = tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable);
       if (typing) return;
-      var idx = ['1', '2', '3', '4', '5', '6'].indexOf(e.key);
+      var idx = ['1', '2', '3', '4', '5', '6', '7'].indexOf(e.key);
       if (idx >= 0 && NAV[idx]) {
         e.preventDefault();
         HD.ui.go(NAV[idx].path);
@@ -59,6 +60,7 @@
 
     HD.ui.route('reframe',  HD.views.reframe);
     HD.ui.route('lens',     HD.views.lens);
+    HD.ui.route('expand',   HD.views.expand);
     HD.ui.route('deep',     HD.views.deep);
     HD.ui.route('beliefs',  HD.views.beliefs);
     HD.ui.route('log',      HD.views.log);
